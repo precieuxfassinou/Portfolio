@@ -1,34 +1,50 @@
-/* Portfolio — Précieux Fassinou. i18n FR/EN · nav · reveal · formulaire. */
+/* Portfolio — Précieux Fassinou. i18n FR/EN · scroll-spy · reveal · formulaire. */
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
 
   var EN = {
-    nav_about: "About", nav_work: "Skills", nav_projects: "Projects", nav_contact: "Contact", cv: "CV",
-    hero_status: "Available for an internship or freelance work.",
-    hero_lead: "I build products and tools that other people use.",
-    hero_sub: "Full-stack and AI integration. I turn an idea into a live product, and wire AI in where it saves time.",
-    hero_cta_a: "View projects", hero_cta_b: "Get in touch",
-    about_lead: "I turn an idea into a <span class=\"mark\">live product</span>, not a mockup. And I wire AI in where it saves time, not as a gimmick.",
-    about_body: "I work across the whole stack, from the API to the interface, and I take a broad brief end to end: designed, coded, tested, shipped. Alongside client work, I maintain open-source tools other developers install.",
+    pitch: "I build products and tools that other people use.",
+    sub: "Full-stack and AI integration to ship a live product.",
+    nav_about: "Approach", nav_work: "Skills", nav_projects: "Projects", nav_contact: "Contact", cv: "CV",
+
+    about_head: "Approach",
+    about_lead: "I turn an idea into a <span class=\"mk\">live product</span>. And I wire AI in where it saves time.",
+    about_body: "I work across the whole stack, from the API to the interface, and I carry the project through: designed, coded, tested, shipped. Alongside product work, I maintain open-source tools other developers install.",
     v1: "I ship live, not in mockups.",
     v2: "AI where it helps, with a human safeguard.",
-    v3: "A broad brief taken end to end, independently.",
+    v3: "The whole project run solo, through to launch.",
     v4: "Clear, asynchronous communication, by email.",
-    work_title: "What I do", work_lead: "A product-minded full-stack profile, with real hands-on AI integration.",
-    c1_n: "Backend & full-stack", c1_d: "Robust APIs, authentication, clean architecture. From prototype to production.",
-    c2_n: "Frontend", c2_d: "Responsive, polished interfaces — from the component to the landing page that converts.",
+
+    work_head: "Skills",
+    c1_n: "Backend & full-stack", c1_d: "APIs, authentication, clean architecture. From prototype to production.",
+    c2_n: "Frontend", c2_d: "Responsive, polished interfaces, from the component to the landing page that converts.",
     c3_n: "AI integration", c3_d: "Wiring a language model into a product, with human review where it matters.",
     c4_n: "Tools & open source", c4_d: "Tools other developers install: Obsidian plugins and Claude skills.",
-    proj_title: "Projects", proj_lead: "Real work, live or open source. No mockups, no filler.",
-    p_stella_k: "Project · AI", p_stella_d: "Full-stack customer-support chatbot: hybrid NLP, Google Gemini integration, real-time WebSocket messaging, JWT auth.",
-    p_avisio_k: "SaaS · Frontend", p_avisio_d: "A SaaS that helps restaurants and shops collect Google reviews automatically. I designed and built the frontend: landing, sign-up flow, pricing.",
-    link_live: "Live site", kind_obs: "Obsidian plugin · MIT", kind_skill: "Claude skill · MIT",
-    p_faceless_d: "An Obsidian home page styled like a sci-fi HUD: checkpoints, idle projects, notes to revisit, deadlines and a weekly review.",
-    p_galaxie_d: "A colorful 3D view of your Obsidian vault, one color per top-level folder. See your knowledge base as a galaxy.",
-    p_mentor_d: "Guided lessons, quizzes and spaced repetition from your own notes, powered by Claude Code. Learn from your vault.",
-    p_fs_d: "A Claude skill that gives an interface a signature and refuses AI-generated design patterns. A tool other developers install.",
-    contact_big_a: "Let's talk", contact_lead: "An internship, a project, a question? Email is easiest.",
+
+    proj_head: "Projects",
+    m_role: "Role",
+    link_live: "Live site",
+
+    av_role: "Solo, product & full-stack",
+    av_p1: "Independent restaurants and hotels live by their Google rating, but chasing each customer by hand doesn't scale. Avisio automates the review request at the right moment. I built the whole product: design, frontend, sign-up flow, and the compliance work needed to sell across Europe.",
+    av_p2: "The hard part wasn't the code but compliance: billing a subscription across several countries while staying right on VAT and GDPR. I chose a merchant of record to carry multi-country tax, and built the follow-ups on a compliant base. The site is live at getavisio.com, the product in launch phase.",
+
+    st_year: "Support chatbot · 2026", st_role: "Solo, full-stack",
+    st_p1: "Customer support that answers immediately, without hiring. Stella is a support chatbot I built in full, from the API to the interface, with an admin area to follow conversations.",
+    st_p2: "A language model sits behind a custom API, with real-time messaging and authentication. Deployed on Vercel.",
+
+    fc_year: "Obsidian plugin · 2026", fc_role: "Author, open source",
+    fc_p1: "Turning Obsidian into a cockpit. faceless replaces the home page with a sci-fi HUD (morning briefing, idle projects, notes to revisit, deadlines), and it talks: the briefing is read aloud and you can ask the vault questions.",
+    fc_p2: "Key choice: no API key in the vault. The AI goes through Claude and scheduled tasks rather than a key stored in clear text, so anyone can install it without exposing their credentials. Open source on GitHub.",
+
+    others_h: "Other open-source tools",
+    ot_galaxie: "A 3D view of the vault, one color per top-level folder.",
+    ot_mentor: "Guided lessons and quizzes built from your own notes, with Claude Code.",
+    ot_fs: "A Claude skill that gives an interface a signature and refuses AI design patterns.",
+
+    contact_head: "Contact",
+    c_big: "Let's talk", c_lead: "An internship, a project, a question? Email is easiest.",
     ci_mail: "Email", ci_phone: "Phone",
     form_name: "Name", form_email: "Email", form_msg: "Message", form_send: "Send",
     form_ok: "Message sent. I'll get back to you soon.",
@@ -58,28 +74,38 @@
   });
   try { if (localStorage.getItem("lang") === "en") apply("en"); } catch (e) {}
 
-  /* Nav border on scroll */
-  var nav = document.getElementById("nav");
-  window.addEventListener("scroll", function () {
-    nav.classList.toggle("scrolled", window.scrollY > 8);
-  }, { passive: true });
-
-  /* Drawer */
-  var drawer = document.getElementById("drawer");
-  function setD(o) { drawer.classList.toggle("open", o); document.body.style.overflow = o ? "hidden" : ""; }
-  var o = document.getElementById("nav-open"), c = document.getElementById("drawer-close");
-  if (o) o.addEventListener("click", function () { setD(true); });
-  if (c) c.addEventListener("click", function () { setD(false); });
-  drawer.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setD(false); }); });
-
   /* Reveal */
   var rv = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     rv.forEach(function (el) { io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add("in"); }); }
+
+  /* Bordure de nav au défilement */
+  var navEl = document.getElementById("nav");
+  if (navEl) {
+    window.addEventListener("scroll", function () {
+      navEl.classList.toggle("scrolled", window.scrollY > 8);
+    }, { passive: true });
+  }
+
+  /* Scroll-spy : nav active */
+  var navLinks = [].slice.call(document.querySelectorAll(".nav-links a"));
+  var secs = navLinks
+    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && secs.length) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = "#" + e.target.id;
+        navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    secs.forEach(function (s) { spy.observe(s); });
+  }
 
   /* Form */
   var form = document.getElementById("form");
