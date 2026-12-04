@@ -7,416 +7,238 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..560&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
-
-    <meta
-      name="description"
-      content="Précieux Fassinou — Ingénieur logiciel basé à Dakar. Full-stack (Node.js, Django, Laravel, React) et intégration IA. Je construis des produits et des outils open source. En recherche de stage, M2 Génie Logiciel."
-    />
+    <meta name="description" content="Précieux Fassinou — ingénieur logiciel à Dakar. Full-stack (Node.js, Django, Laravel, React) et intégration IA, avec une ligne d'open source autour d'Obsidian. En recherche de stage, M2 Génie Logiciel." />
     <meta name="author" content="Précieux Fassinou" />
     <meta property="og:title" content="Précieux Fassinou — Ingénieur logiciel" />
-    <meta
-      property="og:description"
-      content="Full-stack et intégration IA. Je construis des produits et des outils que d'autres utilisent. En recherche de stage."
-    />
+    <meta property="og:description" content="Je construis des produits et des outils que d'autres utilisent. Full-stack et intégration IA." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://precieuxfassinou.github.io/Portfolio" />
   </head>
   <body>
     <!-- ═══ NAV ═══ -->
-    <nav>
-      <a class="nav-logo" href="#home">Précieux<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#home" data-i18n="nav_home">Accueil</a></li>
-        <li><a href="#about" data-i18n="nav_about">À propos</a></li>
-        <li><a href="#skills" data-i18n="nav_skills">Savoir-faire</a></li>
-        <li><a href="#projects" data-i18n="nav_projects">Projets</a></li>
-        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <a href="Precieux_Fassinou_CV_2026.pdf" download class="btn btn-cv">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span data-i18n="cv_download">CV</span>
-        </a>
-        <div id="lang-switcher">
-          <button class="lang-btn active" data-lang="fr">FR</button>
-          <button class="lang-btn" data-lang="en">EN</button>
+    <header class="nav" id="nav">
+      <div class="nav-in">
+        <a class="nav-logo" href="#home">Précieux<em>.</em></a>
+        <ul class="nav-links">
+          <li><a href="#about" data-i18n="nav_about">À propos</a></li>
+          <li><a href="#work" data-i18n="nav_work">Savoir-faire</a></li>
+          <li><a href="#projects" data-i18n="nav_projects">Projets</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <div class="lang"><button data-lang="fr" class="active">FR</button><button data-lang="en">EN</button></div>
+          <a href="Precieux_Fassinou_CV_2026.pdf" download class="nav-cv" data-i18n="cv">CV</a>
+          <button class="nav-burger" id="nav-open" aria-label="Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="14" x2="21" y2="14"/></svg>
+          </button>
         </div>
-        <button class="nav-mobile-btn" id="nav-open" aria-label="Ouvrir le menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
       </div>
-    </nav>
+    </header>
 
-    <!-- MOBILE DRAWER -->
-    <div id="mobile-drawer">
-      <button id="mobile-close" aria-label="Fermer le menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-      <a href="#home" data-i18n="nav_home">Accueil</a>
+    <div id="drawer">
+      <button id="drawer-close" aria-label="Fermer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       <a href="#about" data-i18n="nav_about">À propos</a>
-      <a href="#skills" data-i18n="nav_skills">Savoir-faire</a>
+      <a href="#work" data-i18n="nav_work">Savoir-faire</a>
       <a href="#projects" data-i18n="nav_projects">Projets</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <div class="drawer-lang"><button data-lang="fr" class="active">FR</button><button data-lang="en">EN</button></div>
     </div>
 
     <!-- ═══ HERO ═══ -->
     <section id="home">
-      <div class="hero-inner">
-        <div class="reveal">
-          <div class="hero-status">
-            <b data-i18n="hero_status_tag">En recherche de stage</b>
-            <span data-i18n="hero_status">· M2 Génie Logiciel, ISI Dakar</span>
-          </div>
-          <h1 class="hero-title">Précieux<br /><span class="accent">Fassinou</span></h1>
-          <p class="hero-lead" data-i18n="hero_lead">
-            Je construis des produits et des outils que d'autres utilisent.
-          </p>
-          <p class="hero-subtitle" data-i18n="hero_sub">
-            Ingénieur logiciel basé à Dakar. Full-stack (Node.js, Django, Laravel,
-            React) et intégration IA, avec une ligne d'open source autour d'Obsidian.
-          </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
-              </svg>
-              <span data-i18n="hero_btn_projects">Voir les projets</span>
-            </a>
-            <a href="#contact" class="btn btn-outline">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
-              </svg>
-              <span data-i18n="hero_btn_contact">Me contacter</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-card reveal" style="transition-delay: 0.1s">
-          <div class="hero-card-inner">
-            <div class="hc-row">
-              <span class="hc-k" data-i18n="hc_role_k">Rôle</span>
-              <span class="hc-v" data-i18n="hc_role_v">Ingénieur logiciel</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-k" data-i18n="hc_edu_k">Formation</span>
-              <span class="hc-v">M2 Génie Logiciel<span class="accent"> · ISI Dakar</span></span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-k" data-i18n="hc_base_k">Basé à</span>
-              <span class="hc-v">Dakar, Sénégal</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-k" data-i18n="hc_focus_k">Focus</span>
-              <span class="hc-v" data-i18n="hc_focus_v">Full-stack · Intégration IA</span>
-            </div>
-            <div class="hc-tags">
-              <span class="tag">Python</span><span class="tag">Node.js</span>
-              <span class="tag">React</span><span class="tag">TypeScript</span>
-              <span class="tag">Django</span><span class="tag">Laravel</span>
-              <span class="tag">PostgreSQL</span>
+      <div class="wrap">
+        <p class="hero-status reveal">
+          <b data-i18n="hero_status_a">En recherche de stage</b>
+          <span data-i18n="hero_status_b"> — M2 Génie Logiciel, ISI Dakar</span>
+        </p>
+        <h1 class="hero-name reveal">Précieux <span class="last">Fassinou</span></h1>
+        <div class="hero-cols">
+          <p class="hero-lead reveal" data-i18n="hero_lead">Je construis des produits et des outils que d'autres utilisent.</p>
+          <div class="hero-right reveal">
+            <p data-i18n="hero_sub">Ingénieur logiciel à Dakar. Full-stack — Node.js, Django, Laravel, React — et intégration IA, avec une ligne d'open source autour d'Obsidian.</p>
+            <div class="hero-actions">
+              <a href="#projects" class="link"><span data-i18n="hero_cta_a">Voir les projets</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              </a>
+              <a href="#contact" class="link-quiet" data-i18n="hero_cta_b">Me contacter</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <hr class="divider" />
+    <div class="rule"></div>
 
     <!-- ═══ ABOUT ═══ -->
     <section id="about">
-      <div class="section-inner">
-        <p class="eyebrow reveal" data-i18n="about_label">À propos</p>
-        <h2 class="section-title reveal" data-i18n="about_title">Qui je suis</h2>
-
+      <div class="wrap">
         <div class="about-grid">
           <div class="reveal">
-            <ul class="info-list">
-              <li><span class="il-label" data-i18n="il_location">Localisation</span><span class="il-val">Dakar, Sénégal</span></li>
-              <li><span class="il-label" data-i18n="il_email">Email</span><span class="il-val"><a href="mailto:fassinouandre@gmail.com">fassinouandre@gmail.com</a></span></li>
-              <li><span class="il-label" data-i18n="il_phone">Téléphone</span><span class="il-val">+221 78 172 88 74</span></li>
-              <li><span class="il-label" data-i18n="il_langs">Langues</span><span class="il-val" data-i18n="il_langs_v">Français (courant), Anglais (intermédiaire), Fon, Idatcha</span></li>
-              <li><span class="il-label" data-i18n="il_edu">Formation</span><span class="il-val" data-i18n="il_edu_v">Bachelor — EPITECH Bénin (2024)<br />M2 Génie Logiciel — ISI Dakar (en cours)</span></li>
-            </ul>
+            <p class="about-lead" data-i18n="about_lead">Je travaille sur toute la chaîne — <span class="mark">de l'API à l'interface</span> — et je passe du temps à brancher des modèles de langage sur des produits réels.</p>
+            <p class="about-body" data-i18n="about_body">À côté des projets client et SaaS, je maintiens une petite famille de plugins Obsidian open source. Ce qui me tient : livrer des choses qui servent, et retirer le travail pénible plutôt qu'empiler les fonctionnalités.</p>
           </div>
-          <div class="reveal" style="transition-delay: 0.1s">
-            <p class="about-bio" data-i18n="about_bio1">
-              Je suis <strong>ingénieur logiciel</strong>, à l'aise sur toute la chaîne :
-              conception d'API, bases de données SQL et NoSQL, interfaces React, et
-              intégration de modèles de langage dans des produits réels.
-            </p>
-            <p class="about-bio" data-i18n="about_bio2">
-              À côté des projets client et SaaS, je maintiens une petite famille de
-              plugins Obsidian open source. Ce qui me tient : livrer des choses qui
-              servent, et retirer le travail pénible plutôt qu'empiler les fonctionnalités.
-            </p>
+          <ul class="facts reveal">
+            <li><span class="k" data-i18n="f_role">Rôle</span><span class="v" data-i18n="f_role_v">Ingénieur logiciel</span></li>
+            <li><span class="k" data-i18n="f_edu">Formation</span><span class="v" data-i18n="f_edu_v">M2 Génie Logiciel, ISI Dakar — Bachelor EPITECH Bénin (2024)</span></li>
+            <li><span class="k" data-i18n="f_loc">Localisation</span><span class="v">Dakar, Sénégal</span></li>
+            <li><span class="k" data-i18n="f_lang">Langues</span><span class="v" data-i18n="f_lang_v">Français, Anglais, Fon, Idatcha</span></li>
+            <li><span class="k" data-i18n="f_mail">Email</span><span class="v"><a href="mailto:fassinouandre@gmail.com">fassinouandre@gmail.com</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- ═══ CAPACITÉS ═══ -->
+    <section id="work">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2 class="sec-title" data-i18n="work_title">Ce que je fais</h2>
+          <p class="sec-lead" data-i18n="work_lead">Un profil full-stack orienté produit, avec une vraie pratique de l'intégration IA.</p>
+        </div>
+        <div class="caps">
+          <div class="cap reveal">
+            <div class="cap-name" data-i18n="c1_n">Backend & full-stack</div>
+            <div><p class="cap-desc" data-i18n="c1_d">APIs robustes, authentification, architecture claire. Du prototype à la mise en ligne.</p><p class="cap-tech">Django / DRF · Laravel · Node.js / Express · PostgreSQL · MongoDB</p></div>
+          </div>
+          <div class="cap reveal">
+            <div class="cap-name" data-i18n="c2_n">Frontend</div>
+            <div><p class="cap-desc" data-i18n="c2_d">Interfaces responsives et soignées, du composant jusqu'à la landing qui convertit.</p><p class="cap-tech">React · TypeScript · HTML / CSS</p></div>
+          </div>
+          <div class="cap reveal">
+            <div class="cap-name" data-i18n="c3_n">Intégration IA</div>
+            <div><p class="cap-desc" data-i18n="c3_d">Brancher un modèle de langage sur un produit, avec validation humaine quand il le faut.</p><p class="cap-tech">Google Gemini · Chatbots / NLP · Claude Code · WebSocket temps réel</p></div>
+          </div>
+          <div class="cap reveal">
+            <div class="cap-name" data-i18n="c4_n">Outils & open source</div>
+            <div><p class="cap-desc" data-i18n="c4_d">Des outils que d'autres développeurs installent : plugins Obsidian et skills Claude.</p><p class="cap-tech">TypeScript · Plugins Obsidian · Skills Claude · Git</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <hr class="divider" />
+    <div class="rule"></div>
 
-    <!-- ═══ SKILLS ═══ -->
-    <section id="skills">
-      <div class="section-inner">
-        <p class="eyebrow reveal" data-i18n="skills_label">Savoir-faire</p>
-        <h2 class="section-title reveal" data-i18n="skills_title">Ce que je fais</h2>
-        <p class="section-desc reveal" data-i18n="skills_desc">
-          Un profil full-stack orienté produit, avec une vraie pratique de l'intégration IA.
-        </p>
-
-        <div class="skills-grid">
-          <div class="skill-card reveal">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" /><rect x="2" y="14" width="20" height="8" rx="2" /><line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" /></svg>
-            </div>
-            <div class="skill-name" data-i18n="sk1_name">Backend & full-stack</div>
-            <div class="skill-desc" data-i18n="sk1_desc">APIs robustes, authentification, architecture claire. Du prototype à la mise en ligne.</div>
-            <div class="skill-list"><span>Django / DRF</span><span>Laravel</span><span>Node.js / Express</span><span>PostgreSQL</span><span>MySQL · MongoDB</span></div>
-          </div>
-          <div class="skill-card reveal" style="transition-delay: 0.05s">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
-            </div>
-            <div class="skill-name" data-i18n="sk2_name">Frontend</div>
-            <div class="skill-desc" data-i18n="sk2_desc">Interfaces responsives et soignées, du composant jusqu'à la landing qui convertit.</div>
-            <div class="skill-list"><span>React</span><span>TypeScript</span><span>HTML / CSS</span><span>Design sans slop IA</span></div>
-          </div>
-          <div class="skill-card reveal" style="transition-delay: 0.1s">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19" /></svg>
-            </div>
-            <div class="skill-name" data-i18n="sk3_name">Intégration IA</div>
-            <div class="skill-desc" data-i18n="sk3_desc">Brancher un modèle de langage sur un produit, avec validation humaine quand il le faut.</div>
-            <div class="skill-list"><span>Google Gemini</span><span>Chatbots / NLP</span><span>Claude Code</span><span>WebSocket temps réel</span></div>
-          </div>
-          <div class="skill-card reveal" style="transition-delay: 0.15s">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.3 2.3 7.3L12 16.7 5.7 21l2.3-7.3-6-4.3h7.6z" /></svg>
-            </div>
-            <div class="skill-name" data-i18n="sk4_name">Outils & open source</div>
-            <div class="skill-desc" data-i18n="sk4_desc">Des outils que d'autres développeurs installent : plugins Obsidian et skills Claude.</div>
-            <div class="skill-list"><span>TypeScript</span><span>Plugins Obsidian</span><span>Skills Claude</span><span>Git / GitHub</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- ═══ PROJECTS ═══ -->
+    <!-- ═══ PROJETS ═══ -->
     <section id="projects">
-      <div class="section-inner">
-        <p class="eyebrow reveal" data-i18n="proj_label">Projets</p>
-        <h2 class="section-title reveal" data-i18n="proj_title">Ce que j'ai construit</h2>
-        <p class="section-desc reveal" data-i18n="proj_desc">
-          Des projets réels, en ligne ou open source. Pas de maquette, pas de remplissage.
-        </p>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2 class="sec-title" data-i18n="proj_title">Projets</h2>
+          <p class="sec-lead" data-i18n="proj_lead">Du réel, en ligne ou open source. Pas de maquette, pas de remplissage.</p>
+        </div>
 
-        <div class="projects-grid">
-          <!-- Stella (featured, image) -->
-          <article class="proj-card featured reveal">
-            <div class="proj-media"><img src="stella-login.png" alt="Stella — interface de connexion du chatbot de support" loading="lazy" /></div>
-            <div class="proj-body">
-              <div class="proj-type" data-i18n="p_stella_type">Projet personnel · IA</div>
-              <div class="proj-title">Stella — Chatbot IA de support client</div>
-              <div class="proj-desc" data-i18n="p_stella_desc">Assistant de support full-stack : NLP hybride, intégration Google Gemini, messagerie temps réel par WebSocket et authentification JWT.</div>
-              <div class="proj-tags"><span class="proj-tag">Node.js</span><span class="proj-tag">Express</span><span class="proj-tag">React</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Socket.io</span><span class="proj-tag">Gemini</span></div>
-              <div class="proj-links">
-                <a class="proj-link" href="https://github.com/precieuxfassinou/chatbot-api" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
-                  GitHub
-                </a>
-              </div>
+        <div class="projects">
+          <!-- Stella -->
+          <article class="project reveal">
+            <div class="p-meta"><span class="p-kind" data-i18n="p_stella_k">Projet · IA</span><span class="p-name">Stella</span></div>
+            <div class="p-main">
+              <p class="p-desc" data-i18n="p_stella_d">Chatbot de support client full-stack : NLP hybride, intégration Google Gemini, messagerie temps réel par WebSocket, authentification JWT.</p>
+              <div class="p-tech"><span>Node.js</span><span>Express</span><span>React</span><span>PostgreSQL</span><span>Socket.io</span><span>Gemini</span></div>
+              <div class="p-shot"><img src="stella-login.png" alt="Stella — écran de connexion du chatbot de support" loading="lazy" /></div>
+              <div class="p-links"><a class="link" href="https://github.com/precieuxfassinou/chatbot-api" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></div>
             </div>
           </article>
 
-          <!-- Avisio (featured, image) -->
-          <article class="proj-card featured reveal">
-            <div class="proj-media"><img src="avisio.png" alt="Avisio — page d'accueil du SaaS d'avis clients" loading="lazy" /></div>
-            <div class="proj-body">
-              <div class="proj-type" data-i18n="p_avisio_type">Produit SaaS · Frontend</div>
-              <div class="proj-title">Avisio — Avis clients automatisés</div>
-              <div class="proj-desc" data-i18n="p_avisio_desc">SaaS qui aide restaurants et commerces à collecter des avis Google automatiquement. J'en ai conçu et développé le front : landing, parcours d'inscription, tarifs.</div>
-              <div class="proj-tags"><span class="proj-tag">JavaScript</span><span class="proj-tag">React</span><span class="proj-tag">Landing SaaS</span><span class="proj-tag">Frontend</span></div>
-              <div class="proj-links">
-                <a class="proj-link" href="https://getavisio.com" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
-                  <span data-i18n="link_live">Site en ligne</span>
-                </a>
-              </div>
+          <!-- Avisio -->
+          <article class="project reveal">
+            <div class="p-meta"><span class="p-kind" data-i18n="p_avisio_k">SaaS · Frontend</span><span class="p-name">Avisio</span></div>
+            <div class="p-main">
+              <p class="p-desc" data-i18n="p_avisio_d">SaaS qui aide restaurants et commerces à collecter des avis Google automatiquement. J'en ai conçu et développé le front : landing, parcours d'inscription, tarifs.</p>
+              <div class="p-tech"><span>JavaScript</span><span>React</span><span>Landing SaaS</span></div>
+              <div class="p-shot"><img src="avisio.png" alt="Avisio — page d'accueil du SaaS d'avis clients" loading="lazy" /></div>
+              <div class="p-links"><a class="link" href="https://getavisio.com" target="_blank" rel="noopener"><span data-i18n="link_live">Site en ligne</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></div>
             </div>
           </article>
 
           <!-- faceless -->
-          <article class="proj-card reveal">
-            <div class="proj-media">
-              <div class="proj-glyph"><span class="glyph-kind" data-i18n="kind_obsidian">Plugin Obsidian</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M8 14h4M8 17h8" /><circle cx="16.5" cy="13.5" r="1" fill="currentColor" stroke="none" /></svg>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-type">Open source · MIT</div>
-              <div class="proj-title">faceless</div>
-              <div class="proj-desc" data-i18n="p_faceless_desc">Une page d'accueil Obsidian façon HUD de science-fiction : checkpoints, projets en veille, notes à revoir, échéances et revue hebdo.</div>
-              <div class="proj-tags"><span class="proj-tag">TypeScript</span><span class="proj-tag">Obsidian API</span></div>
-              <div class="proj-links">
-                <a class="proj-link" href="https://github.com/precieuxfassinou/faceless" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>GitHub</a>
-              </div>
+          <article class="project reveal">
+            <div class="p-meta"><span class="p-kind" data-i18n="kind_obs">Plugin Obsidian · MIT</span><span class="p-name">faceless</span></div>
+            <div class="p-main">
+              <p class="p-desc" data-i18n="p_faceless_d">Une page d'accueil Obsidian façon HUD de science-fiction : checkpoints, projets en veille, notes à revoir, échéances et revue hebdomadaire.</p>
+              <div class="p-tech"><span>TypeScript</span><span>Obsidian API</span></div>
+              <div class="p-links"><a class="link" href="https://github.com/precieuxfassinou/faceless" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></div>
             </div>
           </article>
 
           <!-- galaxie-3d -->
-          <article class="proj-card reveal" style="transition-delay: 0.05s">
-            <div class="proj-media">
-              <div class="proj-glyph"><span class="glyph-kind" data-i18n="kind_obsidian">Plugin Obsidian</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5" /><ellipse cx="12" cy="12" rx="10" ry="4" /><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" /><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" /></svg>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-type">Open source · MIT</div>
-              <div class="proj-title">galaxie-3d</div>
-              <div class="proj-desc" data-i18n="p_galaxie_desc">Une vue 3D colorée de votre vault Obsidian, une couleur par dossier de premier niveau. Pour voir sa base de connaissances comme une galaxie.</div>
-              <div class="proj-tags"><span class="proj-tag">TypeScript</span><span class="proj-tag">3D / WebGL</span></div>
-              <div class="proj-links">
-                <a class="proj-link" href="https://github.com/precieuxfassinou/galaxie-3d" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>GitHub</a>
-              </div>
+          <article class="project reveal">
+            <div class="p-meta"><span class="p-kind" data-i18n="kind_obs">Plugin Obsidian · MIT</span><span class="p-name">galaxie-3d</span></div>
+            <div class="p-main">
+              <p class="p-desc" data-i18n="p_galaxie_d">Une vue 3D colorée de votre vault Obsidian, une couleur par dossier de premier niveau. Pour voir sa base de connaissances comme une galaxie.</p>
+              <div class="p-tech"><span>TypeScript</span><span>WebGL</span></div>
+              <div class="p-links"><a class="link" href="https://github.com/precieuxfassinou/galaxie-3d" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></div>
             </div>
           </article>
 
           <!-- mentor -->
-          <article class="proj-card reveal">
-            <div class="proj-media">
-              <div class="proj-glyph"><span class="glyph-kind" data-i18n="kind_obsidian">Plugin Obsidian</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></svg>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-type">Open source · MIT</div>
-              <div class="proj-title">mentor</div>
-              <div class="proj-desc" data-i18n="p_mentor_desc">Leçons guidées, quiz et révision espacée à partir de vos propres notes, propulsés par Claude Code. Apprendre depuis son vault.</div>
-              <div class="proj-tags"><span class="proj-tag">TypeScript</span><span class="proj-tag">Claude Code</span></div>
-              <div class="proj-links">
-                <a class="proj-link" href="https://github.com/precieuxfassinou/mentor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>GitHub</a>
-              </div>
+          <article class="project reveal">
+            <div class="p-meta"><span class="p-kind" data-i18n="kind_obs">Plugin Obsidian · MIT</span><span class="p-name">mentor</span></div>
+            <div class="p-main">
+              <p class="p-desc" data-i18n="p_mentor_d">Leçons guidées, quiz et révision espacée à partir de vos propres notes, propulsés par Claude Code. Apprendre depuis son vault.</p>
+              <div class="p-tech"><span>TypeScript</span><span>Claude Code</span></div>
+              <div class="p-links"><a class="link" href="https://github.com/precieuxfassinou/mentor" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></div>
             </div>
           </article>
 
           <!-- frontend-signature -->
-          <article class="proj-card reveal" style="transition-delay: 0.05s">
-            <div class="proj-media">
-              <div class="proj-glyph"><span class="glyph-kind" data-i18n="kind_skill">Skill Claude</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2" /><path d="M8 12h8M8 9h5M8 15h6" /></svg>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-type">Open source · MIT</div>
-              <div class="proj-title">frontend-signature</div>
-              <div class="proj-desc" data-i18n="p_fs_desc">Un skill Claude qui donne une signature à une interface et refuse les patterns de design générés par l'IA. Un outil que d'autres développeurs installent.</div>
-              <div class="proj-tags"><span class="proj-tag">Claude skill</span><span class="proj-tag">Design system</span></div>
-              <div class="proj-links">
-                <a class="proj-link" href="https://github.com/precieuxfassinou/frontend-signature" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>GitHub</a>
-              </div>
+          <article class="project reveal">
+            <div class="p-meta"><span class="p-kind" data-i18n="kind_skill">Claude skill · MIT</span><span class="p-name">frontend-signature</span></div>
+            <div class="p-main">
+              <p class="p-desc" data-i18n="p_fs_d">Un skill Claude qui donne une signature à une interface et refuse les patterns de design générés par l'IA. Un outil que d'autres développeurs installent.</p>
+              <div class="p-tech"><span>Claude skill</span><span>Design system</span></div>
+              <div class="p-links"><a class="link" href="https://github.com/precieuxfassinou/frontend-signature" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <hr class="divider" />
+    <div class="rule"></div>
 
     <!-- ═══ CONTACT ═══ -->
     <section id="contact">
-      <div class="section-inner">
-        <p class="eyebrow reveal" data-i18n="contact_label">Contact</p>
-        <h2 class="section-title reveal" data-i18n="contact_title">Parlons-en</h2>
-        <p class="section-desc reveal" data-i18n="contact_desc">Un stage, un projet, une question ? Le plus simple est l'email.</p>
-
+      <div class="wrap">
         <div class="contact-grid">
           <div class="reveal">
-            <div class="ci-item">
-              <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg></div>
-              <div><div class="ci-label" data-i18n="ci_email">Email</div><div class="ci-val"><a href="mailto:fassinouandre@gmail.com">fassinouandre@gmail.com</a></div></div>
-            </div>
-            <div class="ci-item">
-              <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.27 2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></div>
-              <div><div class="ci-label" data-i18n="ci_phone">Téléphone</div><div class="ci-val">+221 78 172 88 74</div></div>
-            </div>
-            <div class="ci-item">
-              <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg></div>
-              <div><div class="ci-label" data-i18n="ci_location">Localisation</div><div class="ci-val">Dakar, Sénégal</div></div>
-            </div>
-            <div class="ci-item">
-              <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></div>
-              <div><div class="ci-label">GitHub</div><div class="ci-val"><a href="https://github.com/precieuxfassinou" target="_blank" rel="noopener">@precieuxfassinou</a></div></div>
-            </div>
-            <div class="avail-card" data-i18n="avail_text">Ouvert aux stages et aux missions. Je réponds par email.</div>
+            <h2 class="contact-big"><span data-i18n="contact_big_a">Parlons-en</span><span class="mark">.</span></h2>
+            <p class="sec-lead" style="margin-bottom:28px" data-i18n="contact_lead">Un stage, un projet, une question ? Le plus simple est l'email.</p>
+            <ul class="contact-info">
+              <li><span class="k" data-i18n="ci_mail">Email</span><span class="v"><a href="mailto:fassinouandre@gmail.com">fassinouandre@gmail.com</a></span></li>
+              <li><span class="k" data-i18n="ci_phone">Téléphone</span><span class="v">+221 78 172 88 74</span></li>
+              <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/precieuxfassinou" target="_blank" rel="noopener">@precieuxfassinou</a></span></li>
+            </ul>
           </div>
 
-          <div class="reveal" style="transition-delay: 0.1s">
-            <form id="contact-form" class="contact-form" action="https://formspree.io/f/xbdqavoq" method="POST" novalidate>
-              <input type="text" name="_gotcha" style="display: none" tabindex="-1" autocomplete="off" />
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="c-name" data-i18n="form_name">Nom complet</label>
-                  <input type="text" id="c-name" name="name" data-i18n-ph="form_name_ph" placeholder="Votre nom" autocomplete="name" />
-                  <span class="form-error" id="err-name"></span>
-                </div>
-                <div class="form-group">
-                  <label for="c-email" data-i18n="form_email">Email</label>
-                  <input type="email" id="c-email" name="email" data-i18n-ph="form_email_ph" placeholder="votre@email.com" autocomplete="email" />
-                  <span class="form-error" id="err-email"></span>
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="c-subject" data-i18n="form_subject">Objet</label>
-                <input type="text" id="c-subject" name="subject" data-i18n-ph="form_subject_ph" placeholder="De quoi s'agit-il ?" />
-                <span class="form-error" id="err-subject"></span>
-              </div>
-              <div class="form-group">
-                <label for="c-message" data-i18n="form_message">Message</label>
-                <textarea id="c-message" name="message" rows="5" data-i18n-ph="form_message_ph" placeholder="Décrivez votre projet ou opportunité…"></textarea>
-                <span class="form-error" id="err-message"></span>
-              </div>
-              <button type="submit" class="btn btn-primary" id="form-submit" style="align-self: flex-start">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
-                <span data-i18n="form_send" id="btn-label">Envoyer</span>
-              </button>
-              <div id="form-success" class="form-success" style="display: none">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                <span data-i18n="form_success">Message envoyé. Je vous réponds vite.</span>
-              </div>
-              <div id="form-neterror" class="form-neterror" style="display: none">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
-                <span data-i18n="form_error">Une erreur est survenue. Écrivez-moi directement à fassinouandre@gmail.com</span>
-              </div>
-            </form>
-          </div>
+          <form id="form" class="form reveal" action="https://formspree.io/f/xbdqavoq" method="POST" novalidate>
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+            <div class="form-row">
+              <div class="fg"><label for="c-name" data-i18n="form_name">Nom</label><input id="c-name" name="name" type="text" autocomplete="name" /><span class="err" id="e-name"></span></div>
+              <div class="fg"><label for="c-email" data-i18n="form_email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" /><span class="err" id="e-email"></span></div>
+            </div>
+            <div class="fg"><label for="c-msg" data-i18n="form_msg">Message</label><textarea id="c-msg" name="message" rows="5"></textarea><span class="err" id="e-msg"></span></div>
+            <button type="submit" class="btn-send" id="send"><span id="send-label" data-i18n="form_send">Envoyer</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <div class="msg ok" id="form-ok"><span data-i18n="form_ok">Message envoyé. Je vous réponds vite.</span></div>
+            <div class="msg ko" id="form-ko"><span data-i18n="form_ko">Une erreur est survenue. Écrivez-moi directement à fassinouandre@gmail.com</span></div>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- ═══ FOOTER ═══ -->
     <footer>
-      <div class="footer-logo">Précieux<span>.</span></div>
-      <div class="footer-links">
-        <a href="https://github.com/precieuxfassinou" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:fassinouandre@gmail.com">Email</a>
-        <a href="Precieux_Fassinou_CV_2026.pdf" download>CV</a>
+      <div class="foot-in">
+        <div class="foot-logo">Précieux<em>.</em></div>
+        <div class="foot-links">
+          <a href="https://github.com/precieuxfassinou" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:fassinouandre@gmail.com">Email</a>
+          <a href="Precieux_Fassinou_CV_2026.pdf" download>CV</a>
+        </div>
+        <div class="foot-copy">© 2026 Précieux Fassinou</div>
       </div>
-      <div class="footer-copy">© 2026 Précieux Fassinou</div>
     </footer>
 
     <script src="main.js"></script>
