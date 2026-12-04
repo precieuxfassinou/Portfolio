@@ -151,6 +151,12 @@ header.nav.scrolled { border-bottom-color: var(--line); }
 .facts .v { color: var(--ink); font-size: 0.98rem; }
 .facts .v a { color: var(--accent); }
 
+/* Valeur apportée — ce que ça change pour le client / recruteur */
+.values { list-style: none; }
+.values li { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 1.12rem; font-weight: 500; color: var(--ink); line-height: 1.32; }
+.values li:first-child { padding-top: 0; }
+.values li:last-child { border-bottom: 0; }
+
 /* =========================================================================
    CAPACITÉS — bloc éditorial, pas de cartes à icônes
    ========================================================================= */
